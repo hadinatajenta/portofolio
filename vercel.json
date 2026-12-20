@@ -23,6 +23,11 @@
       ],
       "destination": "https://hadinata.me/$1",
       "permanent": true
+    },
+    {
+      "source": "/projects/6",
+      "destination": "/projects",
+      "permanent": true
     }
   ]
 }

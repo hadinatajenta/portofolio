@@ -333,60 +333,6 @@
       }
     },
     {
-      "id": 6,
-      "title": "NGO Basmi Platform",
-      "stack": [
-        "Laravel",
-        "MySQL",
-        "Bootstrap"
-      ],
-      "type": "Fullstack",
-      "domain": "Non-profit",
-      "shortDescription": "Web platform for advertising management, staff coordination, and scheduling built for NGO Basmi.",
-      "description": "Built a web platform using Modified Waterfall methodology to ensure strict adherence to client constraints. Features include ad management, staff scheduling, and internal coordination tools.",
-      "whyItMatters": "Provided a non-profit organization with a structured internal tool that replaced manual coordination processes.",
-      "myRole": "Sole developer — requirements gathering, Modified Waterfall planning, full application development, and delivery.",
-      "architecture": {
-        "system": "Laravel monolith with Bootstrap UI. MySQL for persistent data. Standard MVC pattern.",
-        "why": "Modified Waterfall was chosen because the client had fixed requirements and a strict delivery timeline — agile iteration was not feasible.",
-        "tradeoff": "Fixed-scope methodology meant late requirement changes were difficult to accommodate without renegotiating the timeline."
-      },
-      "impact": [],
-      "link": null,
-      "isPrivate": true,
-      "status": "Launched",
-      "year": 2023,
-      "featured": false,
-      "highlights": [
-        "Structured development ensuring clear client expectations at each phase.",
-        "Staff coordination and scheduling system with role-based access.",
-        "Custom ad management tooling integrated into the daily workflow."
-      ],
-      "artifacts": {
-        "code": [],
-        "design": [
-          {
-            "id": "basmi-d1",
-            "title": "Platform UI Design",
-            "figmaUrl": null,
-            "thumbnail": null,
-            "lastUpdated": null,
-            "description": "Placeholder — replace with Figma link and screenshot"
-          }
-        ],
-        "diagrams": [
-          {
-            "id": "basmi-dg1",
-            "title": "Staff Scheduling Flow",
-            "type": "Flow",
-            "imageUrl": null,
-            "description": "Placeholder — replace with flow diagram"
-          }
-        ],
-        "docs": []
-      }
-    },
-    {
       "id": 7,
       "title": "Inventory Lending System",
       "stack": [
