@@ -3,35 +3,34 @@
 
     <!-- Loading -->
     <div v-if="isLoading && !project" class="flex flex-col items-center justify-center min-h-[40vh] gap-4 text-center">
-      <p class="text-lg font-semibold text-[var(--color-text-tertiary)]">Loading project...</p>
+      <p class="text-lg font-semibold text-muted-foreground">Loading project...</p>
     </div>
 
     <!-- Not Found -->
     <div v-else-if="!project" class="py-12 sm:py-16 max-w-xl mx-auto text-center space-y-6">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--color-surface-subtle)] border border-[var(--color-border)] text-xs font-mono font-medium text-[var(--color-text-secondary)]">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-muted border border-border text-xs font-mono font-medium text-muted-foreground">
         <span class="relative flex h-2 w-2">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-destructive"></span>
         </span>
         HTTP 404 · Project Not Found
       </div>
       <div class="space-y-2">
-        <p class="text-6xl sm:text-7xl font-bold font-dot text-[var(--color-text)] tracking-tight select-none">404_</p>
-        <h2 class="text-xl sm:text-2xl font-bold text-[var(--color-text)]">Project Not Found</h2>
-        <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
+        <p class="text-6xl sm:text-7xl font-bold text-foreground tracking-tight select-none">404_</p>
+        <h2 class="text-xl sm:text-2xl font-bold text-foreground">Project Not Found</h2>
+        <p class="text-sm text-muted-foreground leading-relaxed">
           The requested project ID does not exist in our registry or may have been archived.
         </p>
       </div>
       <div class="flex items-center justify-center gap-3 pt-2">
         <router-link
           :to="{ name: 'projects' }"
-          class="inline-flex items-center gap-2 rounded-lg border-2 border-[var(--color-border-strong)] px-5 py-2.5 text-sm font-semibold text-[var(--color-text)] transition hover:bg-[var(--color-surface-hover)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-strong)]"
+          class="inline-flex items-center gap-2 rounded-lg border-2 border-foreground px-5 py-2.5 text-sm font-semibold text-foreground transition hover:bg-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           ← Back to Projects
         </router-link>
         <router-link
           to="/"
-          class="inline-flex items-center gap-2 rounded-lg border-2 border-[var(--color-border)] px-5 py-2.5 text-sm font-semibold text-[var(--color-text-secondary)] transition hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-strong)]"
+          class="inline-flex items-center gap-2 rounded-lg border-2 border-border px-5 py-2.5 text-sm font-semibold text-muted-foreground transition hover:border-foreground hover:text-foreground hover:bg-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           Home
         </router-link>
@@ -40,10 +39,10 @@
 
     <template v-else>
       <!-- Page Header -->
-      <div class="pb-6 mb-8 border-b border-[var(--color-border)]">
+      <div class="pb-6 mb-8 border-b border-border">
         <router-link
           :to="{ name: 'projects' }"
-          class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-text-tertiary)] hover:text-[var(--color-text)] transition-colors mb-4"
+          class="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors mb-4"
         >
           <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M7 16l-4-4m0 0l4-4m-4 4h18" />
@@ -53,15 +52,15 @@
 
         <div class="space-y-3 sm:space-y-0 sm:flex sm:items-start sm:justify-between sm:gap-4">
           <div class="space-y-1.5 min-w-0">
-            <div class="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-wide text-[var(--color-text-muted)]">
+            <div class="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-wide text-muted-foreground">
               <span class="flex items-center gap-1.5">
-                <span class="h-1.5 w-1.5 rounded-full" :class="project.isPrivate ? 'bg-amber-400' : 'bg-emerald-400'"></span>
+                <span class="h-1.5 w-1.5 rounded-full" :class="project.isPrivate ? 'bg-muted-foreground/50' : 'bg-foreground'"></span>
                 {{ project.type }}
               </span>
               <span v-if="project.domain">· {{ project.domain }}</span>
               <span>· {{ project.year }}</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-[var(--color-text)] leading-tight">{{ project.title }}</h1>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground leading-tight">{{ project.title }}</h1>
           </div>
 
           <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
@@ -73,7 +72,7 @@
               :href="project.link"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 rounded-lg border-2 border-[var(--color-btn-bg)] bg-[var(--color-btn-bg)] px-3 sm:px-4 py-1.5 sm:py-2 text-xs font-semibold text-[var(--color-btn-text)] transition hover:opacity-80"
+              class="inline-flex items-center gap-1.5 rounded-lg border-2 border-primary bg-primary px-3 sm:px-4 py-1.5 sm:py-2 text-xs font-semibold text-primary-foreground transition hover:opacity-80"
             >
               Visit
               <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -130,15 +129,15 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { useHead } from '@unhead/vue'
-import DefaultLayout from '../layouts/DefaultLayout.vue'
-import ProjectSidebar from '../components/projects/detail/ProjectSidebar.vue'
-import SectionOverview from '../components/projects/detail/sections/SectionOverview.vue'
-import SectionCode from '../components/projects/detail/sections/SectionCode.vue'
-import SectionDesign from '../components/projects/detail/sections/SectionDesign.vue'
-import SectionDiagrams from '../components/projects/detail/sections/SectionDiagrams.vue'
-import SectionDocs from '../components/projects/detail/sections/SectionDocs.vue'
-import { useProjectsData } from '../composables/useProjectsData'
+import { usePageMeta } from '@/composables/usePageMeta'
+import DefaultLayout from '@/layouts/DefaultLayout.vue'
+import ProjectSidebar from '@/components/projects/detail/ProjectSidebar.vue'
+import SectionOverview from '@/components/projects/detail/sections/SectionOverview.vue'
+import SectionCode from '@/components/projects/detail/sections/SectionCode.vue'
+import SectionDesign from '@/components/projects/detail/sections/SectionDesign.vue'
+import SectionDiagrams from '@/components/projects/detail/sections/SectionDiagrams.vue'
+import SectionDocs from '@/components/projects/detail/sections/SectionDocs.vue'
+import { useProjectsData } from '@/composables/useProjectsData'
 
 const route = useRoute()
 const { getProjectById, isLoading } = useProjectsData()
@@ -185,82 +184,29 @@ const setSection = (id) => { activeSection.value = id }
 
 const statusBadgeClass = computed(() => {
   const s = project.value?.status
-  if (s === 'In production' || s === 'Live') return 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400'
-  if (s === 'Launched') return 'border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-800 dark:bg-sky-900/30 dark:text-sky-400'
-  return 'border-[var(--color-border)] bg-[var(--color-surface-hover)] text-[var(--color-text-secondary)]'
+  if (s === 'In production' || s === 'Live') return 'border-foreground bg-foreground text-background'
+  if (s === 'Launched') return 'border-border bg-secondary text-secondary-foreground'
+  return 'border-border bg-accent text-muted-foreground'
 })
 
-useHead({
-  title: computed(() => project.value ? `${project.value.title} — Hadinata Jenta` : 'Project — Hadinata Jenta'),
-  meta: [
-    {
-      name: 'description',
-      content: computed(() => project.value?.shortDescription ?? 'Project detail — Hadinata Jenta')
+const projectTitle = () => (project.value ? `${project.value.title} — Hadinata Jenta` : 'Project — Hadinata Jenta')
+const projectDescription = () => project.value?.shortDescription ?? 'Project detail — Hadinata Jenta'
+
+usePageMeta({
+  title: projectTitle,
+  description: projectDescription,
+  path: () => `/projects/${route.params.id}`,
+  type: 'article',
+  noindex: () => !project.value,
+  schema: () =>
+    project.value && {
+      '@context': 'https://schema.org',
+      '@type': 'CreativeWork',
+      name: project.value.title,
+      description: project.value.shortDescription,
+      url: `https://hadinata.me/projects/${project.value.id}`,
+      author: { '@id': 'https://hadinata.me/#person' },
+      keywords: Array.isArray(project.value.stack) ? project.value.stack.join(', ') : undefined,
     },
-    {
-      property: 'og:title',
-      content: computed(() => project.value ? `${project.value.title} — Hadinata Jenta` : 'Project — Hadinata Jenta')
-    },
-    {
-      property: 'og:description',
-      content: computed(() => project.value?.shortDescription ?? 'Project detail — Hadinata Jenta')
-    },
-    {
-      property: 'og:url',
-      content: computed(() => `https://hadinata.me/projects/${route.params.id}`)
-    },
-    {
-      property: 'og:type',
-      content: 'article'
-    },
-    {
-      property: 'og:image',
-      content: 'https://hadinata.me/Me2.png'
-    },
-    {
-      name: 'twitter:title',
-      content: computed(() => project.value ? `${project.value.title} — Hadinata Jenta` : 'Project — Hadinata Jenta')
-    },
-    {
-      name: 'twitter:description',
-      content: computed(() => project.value?.shortDescription ?? 'Project detail — Hadinata Jenta')
-    },
-    {
-      name: 'twitter:url',
-      content: computed(() => `https://hadinata.me/projects/${route.params.id}`)
-    },
-    {
-      name: 'twitter:image',
-      content: 'https://hadinata.me/Me2.png'
-    }
-  ],
-  link: [
-    {
-      rel: 'canonical',
-      href: computed(() => `https://hadinata.me/projects/${route.params.id}`)
-    }
-  ],
-  script: computed(() => {
-    if (!project.value) return []
-    return [
-      {
-        key: `project-${project.value.id}-schema`,
-        type: 'application/ld+json',
-        innerHTML: JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'CreativeWork',
-          name: project.value.title,
-          description: project.value.shortDescription,
-          url: `https://hadinata.me/projects/${project.value.id}`,
-          author: {
-            '@type': 'Person',
-            name: 'Hadinata Jenta',
-            url: 'https://hadinata.me'
-          },
-          keywords: Array.isArray(project.value.stack) ? project.value.stack.join(', ') : undefined
-        })
-      }
-    ]
-  })
 })
 </script>

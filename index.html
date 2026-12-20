@@ -2,214 +2,128 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <!-- Modern Multi-Format Favicon Suite -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Site-wide defaults. Each view overrides title, description, og:*, twitter:* and canonical with useHead(). -->
+    <title>Hadinata Jenta — Backend Engineer (Go, PHP/Laravel)</title>
+    <meta
+      name="description"
+      content="Hadinata Jenta is a Backend Engineer at Bank Rakyat Indonesia (BRI), building payment and merchant management microservices in Go and PHP/Laravel."
+    />
+    <meta name="author" content="Hadinata Jenta" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hadinata Jenta" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://hadinata.me/" />
+    <meta property="og:title" content="Hadinata Jenta — Backend Engineer (Go, PHP/Laravel)" />
+    <meta
+      property="og:description"
+      content="Backend Engineer at BRI building payment and merchant management microservices in Go and PHP/Laravel."
+    />
+    <meta property="og:image" content="https://hadinata.me/images/og-hadinata-jenta.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Portrait of Hadinata Jenta" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hadinata Jenta — Backend Engineer (Go, PHP/Laravel)" />
+    <meta
+      name="twitter:description"
+      content="Backend Engineer at BRI building payment and merchant management microservices in Go and PHP/Laravel."
+    />
+    <meta name="twitter:image" content="https://hadinata.me/images/og-hadinata-jenta.jpg" />
+
+    <meta name="google-site-verification" content="YWgika2JwYgMCd5M1KG1m-8yMo6SNVQq2pcnxVEqAFQ" />
+
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
-    <!-- Primary Meta Tags for SEO -->
-    <title>Hadinata Jenta - Backend & Systems Engineer</title>
-    <meta
-      name="title"
-      content="Hadinata Jenta - Backend & Systems Engineer"
-    />
-    <meta
-      name="description"
-      content="Hadinata Jenta is a Backend & Systems Engineer specializing in Go microservices, event-driven pipelines with RabbitMQ, and enterprise integrations at Bank Rakyat Indonesia."
-    />
-    <meta
-      name="keywords"
-      content="Hadinata Jenta, Backend Engineer, Systems Engineer, Go, Golang, Microservices, RabbitMQ, Redis, PostgreSQL, Laravel, Indonesia"
-    />
-    <meta name="author" content="Hadinata Jenta" />
-    <meta name="robots" content="index, follow" />
-    <meta name="language" content="English" />
-
-    <!-- Open Graph Meta Tags (for social sharing) -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://hadinata.me/" />
-    <meta
-      property="og:title"
-      content="Hadinata Jenta - Backend & Systems Engineer"
-    />
-    <meta
-      property="og:description"
-      content="Hadinata Jenta is a Backend & Systems Engineer specializing in Go microservices, event-driven architectures, and enterprise banking integrations."
-    />
-    <meta
-      property="og:image"
-      content="https://hadinata.me/Me2.png"
-    />
-    <meta property="og:site_name" content="Hadinata Jenta Portfolio" />
-
-    <!-- Twitter Card Meta Tags -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://hadinata.me/" />
-    <meta
-      property="twitter:title"
-      content="Hadinata Jenta - Backend & Systems Engineer"
-    />
-    <meta
-      property="twitter:description"
-      content="Hadinata Jenta is a Backend & Systems Engineer specializing in Go, RabbitMQ, Laravel, and enterprise microservices."
-    />
-    <meta
-      property="twitter:image"
-      content="https://hadinata.me/Me2.png"
-    />
-
-    <!-- Canonical URL is set per-page by each view's useHead() call —
-         see LandingPage.vue, Projects.vue, Experience.vue, Contact.vue -->
-
-    <meta
-      name="google-site-verification"
-      content="YWgika2JwYgMCd5M1KG1m-8yMo6SNVQq2pcnxVEqAFQ"
-    />
-
-    <!-- Robots.txt and Sitemap links -->
+    <link rel="manifest" href="/manifest.json" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
-    <!-- PWA Manifest -->
-    <link rel="manifest" href="/manifest.json" />
-
-    <!-- Preload critical fonts for better speed -->
-    <link
-      rel="preload"
-      as="font"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      crossorigin
-    />
-
-    <!-- DNS Prefetch for external resources -->
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-
-    <!-- Prefetch important pages -->
-    <link rel="prefetch" href="/projects" />
-    <link rel="prefetch" href="/experience" />
-
-    <!-- Theme color for mobile browser -->
-    <meta name="theme-color" content="#000000" />
-
-    <!-- Mobile app capability -->
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta
-      name="apple-mobile-web-app-status-bar-style"
-      content="black-translucent"
-    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Hadinata Jenta" />
 
-    <!-- Structured Data (Schema.org) - This helps Google understand your page better -->
+    <!-- Who the site is about. Facts come from the CV; keep in step with src/data/db.json. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Hadinata Jenta",
-        "url": "https://hadinata.me/",
-        "image": "https://hadinata.me/Me2.png",
-        "sameAs": [
-          "https://linkedin.com/in/hadinata-jenta",
-          "https://github.com/hadinatajenta"
-        ],
-        "jobTitle": "Backend Developer",
-        "worksFor": {
-          "@type": "Organization",
-          "name": "Freelance"
-        },
-        "workLocation": {
-          "@type": "Place",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Palembang",
-            "addressRegion": "South Sumatra",
-            "addressCountry": "ID"
-          }
-        },
-        "knowsAbout": [
-          "Vue.js",
-          "Vue 3",
-          "Laravel",
-          "JavaScript",
-          "Web Development",
-          "Full-Stack Development",
-          "Tailwind CSS",
-          "Vite"
-        ],
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "contactType": "Customer Support",
-          "email": "hadinata.jenta@gmail.com"
-        }
-      }
-    </script>
-
-    <!-- Breadcrumb Schema for better navigation SEO -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
+        "@graph": [
           {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://hadinata.me"
+            "@type": "WebSite",
+            "@id": "https://hadinata.me/#website",
+            "url": "https://hadinata.me/",
+            "name": "Hadinata Jenta",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://hadinata.me/#person" }
           },
           {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Projects",
-            "item": "https://hadinata.me/projects"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Experience",
-            "item": "https://hadinata.me/experience"
-          },
-          {
-            "@type": "ListItem",
-            "position": 4,
-            "name": "Contact",
-            "item": "https://hadinata.me/contact"
+            "@type": "Person",
+            "@id": "https://hadinata.me/#person",
+            "name": "Hadinata Jenta",
+            "url": "https://hadinata.me/",
+            "image": "https://hadinata.me/images/hadinata-jenta.jpg",
+            "jobTitle": "Backend Engineer",
+            "description": "Backend Engineer building payment and merchant management systems in Go and PHP/Laravel.",
+            "worksFor": {
+              "@type": "Organization",
+              "name": "Bank Rakyat Indonesia (BRI)",
+              "url": "https://bri.co.id/"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Jakarta",
+              "addressCountry": "ID"
+            },
+            "knowsAbout": [
+              "Go",
+              "PHP",
+              "Laravel",
+              "Microservices",
+              "Payment systems",
+              "QRIS",
+              "MySQL",
+              "PostgreSQL",
+              "Redis",
+              "RabbitMQ",
+              "Kafka",
+              "Docker",
+              "Kubernetes",
+              "Red Hat OpenShift"
+            ],
+            "sameAs": [
+              "https://www.linkedin.com/in/hadinata-jenta/",
+              "https://github.com/hadinatajenta"
+            ]
           }
         ]
       }
     </script>
+
     <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-X3TS2N5V8C"
-    ></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-X3TS2N5V8C"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
       }
       gtag("js", new Date());
-
       gtag("config", "G-X3TS2N5V8C");
     </script>
+
+    <!-- Apply the saved or system theme before first paint (no flash). Logic mirrors src/composables/useTheme.js. -->
     <script>
-      (function() {
+      (function () {
         try {
-          var saved = localStorage.getItem('theme');
-          var isDark = saved ? saved === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-          if (isDark) {
-            document.documentElement.classList.add('dark');
-            var metaThemeColor = document.querySelector('meta[name="theme-color"]');
-            if (metaThemeColor) {
-              metaThemeColor.setAttribute('content', '#0f0f11');
-            }
-          } else {
-            document.documentElement.classList.remove('dark');
-            var metaThemeColor = document.querySelector('meta[name="theme-color"]');
-            if (metaThemeColor) {
-              metaThemeColor.setAttribute('content', '#ffffff');
-            }
-          }
+          var saved = localStorage.getItem("theme");
+          var isDark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.classList.toggle("dark", isDark);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", isDark ? "#0a0a0a" : "#ffffff");
         } catch (e) {}
       })();
     </script>

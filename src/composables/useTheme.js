@@ -1,5 +1,8 @@
 import { ref } from 'vue'
 
+// mirrors --background in src/style.css (light, dark)
+const THEME_COLOR = { light: '#ffffff', dark: '#0a0a0a' }
+
 const isDark = ref(false)
 let mediaListenerAttached = false
 
@@ -38,44 +41,37 @@ export function useTheme() {
     if (typeof document === 'undefined') return
     document.documentElement.classList.toggle('dark', isDark.value)
     
-    // Update theme-color meta tag for mobile browsers
+    // keep the mobile browser bar in step with --background
     const metaThemeColor = document.querySelector('meta[name="theme-color"]')
     if (metaThemeColor) {
-      metaThemeColor.setAttribute(
-        'content', 
-        isDark.value ? '#0f0f11' : '#ffffff'
-      )
+      metaThemeColor.setAttribute('content', isDark.value ? THEME_COLOR.dark : THEME_COLOR.light)
     }
   }
 
   const toggleTheme = (event) => {
-    // Get click position for ripple origin, handle potential null event (e.g. keyboard toggle)
-    const x = event?.clientX ?? window.innerWidth / 2
-    const y = event?.clientY ?? window.innerHeight / 2
-    
-    // Calculate max radius to ensure ripple covers the whole screen
-    const maxRadius = Math.hypot(
-      Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y)
-    )
-    
-    // Check for View Transitions API support
-    if (document.startViewTransition) {
-      document.documentElement.style.setProperty('--ripple-x', `${x}px`)
-      document.documentElement.style.setProperty('--ripple-y', `${y}px`)
-      document.documentElement.style.setProperty('--ripple-radius', `${maxRadius}px`)
-      
-      const transition = document.startViewTransition(() => {
-        isDark.value = !isDark.value
-        applyTheme()
-      })
-    } else {
-      // Fallback if View Transitions API is not supported
-      isDark.value = !isDark.value
+    const next = !isDark.value
+    localStorage.setItem('theme', next ? 'dark' : 'light')
+
+    const commit = () => {
+      isDark.value = next
       applyTheme()
     }
-    
-    localStorage.setItem('theme', isDark.value ? 'dark' : 'light')
+
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if (!document.startViewTransition || reduceMotion) {
+      commit()
+      return
+    }
+
+    // circular reveal from the click point; keyboard activation starts from the centre
+    const x = event?.clientX || window.innerWidth / 2
+    const y = event?.clientY || window.innerHeight / 2
+    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y))
+    const root = document.documentElement
+    root.style.setProperty('--ripple-x', `${x}px`)
+    root.style.setProperty('--ripple-y', `${y}px`)
+    root.style.setProperty('--ripple-radius', `${radius}px`)
+    document.startViewTransition(commit)
   }
 
   return { isDark, toggleTheme, init }

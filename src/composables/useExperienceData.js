@@ -1,5 +1,5 @@
 import { ref } from 'vue'
-import { localDb } from '../data/localDb'
+import { localDb } from '@/data/localDb'
 
 const fallbackExperiences = Array.isArray(localDb?.experiences) ? localDb.experiences : []
 const experienceList = ref(fallbackExperiences)

@@ -1,3 +1,3 @@
-import db from '../../db.json'
+import db from './db.json'
 
 export const localDb = db || {}

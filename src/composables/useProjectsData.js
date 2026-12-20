@@ -1,5 +1,5 @@
 import { computed, ref } from 'vue'
-import { localDb } from '../data/localDb'
+import { localDb } from '@/data/localDb'
 
 /**
  * Returns a concise artifact-count string for a project card.

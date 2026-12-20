@@ -1,6 +1,6 @@
 <template>
   <DefaultLayout>
-    <div class="flex flex-col gap-14 lg:gap-26">
+    <div class="flex flex-col gap-8 lg:gap-12">
       <HeroSection />
       <ProjectSection />
     </div>
@@ -8,27 +8,22 @@
 </template>
 
 <script setup>
-import { useHead } from '@unhead/vue'
-import HeroSection from '../components/common/HeroSection.vue'
-import DefaultLayout from '../layouts/DefaultLayout.vue'
-import ProjectSection from '../components/common/ProjectSection.vue'
+import { usePageMeta } from '@/composables/usePageMeta'
+import HeroSection from '@/components/sections/HeroSection.vue'
+import DefaultLayout from '@/layouts/DefaultLayout.vue'
+import ProjectSection from '@/components/sections/ProjectSection.vue'
 
-useHead({
-  title: 'Hadinata Jenta — Backend & Systems Engineer',
-  meta: [
-    {
-      name: 'description',
-      content: 'Hadinata Jenta is a Backend & Systems Engineer specializing in Go microservices, event-driven pipelines with RabbitMQ, and enterprise integrations at Bank Rakyat Indonesia.'
-    },
-    { property: 'og:title', content: 'Hadinata Jenta — Backend & Systems Engineer' },
-    { property: 'og:description', content: 'Backend & Systems Engineer specializing in Go microservices, event-driven architectures, and enterprise banking integrations.' },
-    { property: 'og:url', content: 'https://hadinata.me/' },
-    { name: 'twitter:title', content: 'Hadinata Jenta — Backend & Systems Engineer' },
-    { name: 'twitter:description', content: 'Backend & Systems Engineer specializing in Go, RabbitMQ, Laravel, and enterprise microservices.' },
-  ],
-  link: [
-    { rel: 'canonical', href: 'https://hadinata.me/' }
-  ]
+usePageMeta({
+  title: 'Hadinata Jenta — Backend Engineer (Go, PHP/Laravel)',
+  description:
+    'Hadinata Jenta is a Backend Engineer at Bank Rakyat Indonesia (BRI), building payment and merchant management microservices in Go and PHP/Laravel.',
+  path: '/',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: 'https://hadinata.me/',
+    mainEntity: { '@id': 'https://hadinata.me/#person' },
+  },
 })
 </script>
 

@@ -2,7 +2,7 @@ import { ViteSSG } from 'vite-ssg'
 import './style.css'
 import App from './App.vue'
 import { routes } from './router/index'
-import db from '../db.json'
+import db from './data/db.json'
 
 export const createApp = ViteSSG(App, {
   routes,

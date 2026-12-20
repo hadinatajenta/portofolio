@@ -3,8 +3,8 @@
 
     <div class="flex items-center justify-between gap-4 flex-wrap">
       <div>
-        <h2 class="text-lg font-bold text-[var(--color-text)]">Diagrams</h2>
-        <p class="text-xs text-[var(--color-text-muted)] mt-0.5">{{ filtered.length }} of {{ items.length }}</p>
+        <h2 class="text-lg font-bold text-foreground">Diagrams</h2>
+        <p class="text-xs text-muted-foreground mt-0.5">{{ filtered.length }} of {{ items.length }}</p>
       </div>
 
       <!-- Type filter -->
@@ -15,8 +15,8 @@
           type="button"
           class="px-3 py-1.5 rounded-full text-[11px] font-semibold transition-all"
           :class="activeFilter === f
-            ? 'bg-[var(--color-text)] text-[var(--color-bg)]'
-            : 'border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text)]'"
+            ? 'bg-foreground text-background'
+            : 'border border-border text-muted-foreground hover:border-foreground/20 hover:text-foreground'"
           @click="activeFilter = f"
         >
           {{ f }}
@@ -30,11 +30,11 @@
         v-for="item in filtered"
         :key="item.id"
         type="button"
-        class="text-left group rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] overflow-hidden transition-all duration-200 hover:border-[var(--color-border-hover)] hover:shadow-md cursor-pointer"
+        class="text-left group rounded-xl border border-border bg-card overflow-hidden transition-all duration-200 hover:border-foreground/20 hover:shadow-md cursor-pointer"
         @click="openViewer(item)"
       >
         <!-- Preview -->
-        <div class="relative h-32 sm:h-40 bg-[var(--color-surface-hover)] overflow-hidden border-b border-[var(--color-border)]">
+        <div class="relative h-32 sm:h-40 bg-accent overflow-hidden border-b border-border">
           <img
             v-if="item.imageUrl"
             :src="item.imageUrl"
@@ -43,14 +43,14 @@
           />
 
           <!-- Type badge overlay -->
-          <span class="absolute top-3 left-3 rounded-full bg-[var(--color-surface)] border border-[var(--color-border)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[var(--color-text-secondary)]">
+          <span class="absolute top-3 left-3 rounded-full bg-card border border-border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
             {{ item.type }}
           </span>
 
           <!-- Expand icon on hover -->
-          <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-[var(--color-bg-overlay)]">
-            <div class="rounded-full bg-[var(--color-surface)] border border-[var(--color-border)] p-2">
-              <svg class="h-4 w-4 text-[var(--color-text)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/60">
+            <div class="rounded-full bg-card border border-border p-2">
+              <svg class="h-4 w-4 text-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 4h-4" />
               </svg>
             </div>
@@ -59,8 +59,8 @@
 
         <!-- Info -->
         <div class="px-4 py-3 space-y-0.5">
-          <p class="font-semibold text-sm text-[var(--color-text)] leading-snug">{{ item.title }}</p>
-          <p v-if="item.description && !item.description.toLowerCase().includes('placeholder')" class="text-[11px] text-[var(--color-text-muted)]">{{ item.description }}</p>
+          <p class="font-semibold text-sm text-foreground leading-snug">{{ item.title }}</p>
+          <p v-if="item.description && !item.description.toLowerCase().includes('placeholder')" class="text-[11px] text-muted-foreground">{{ item.description }}</p>
         </div>
       </button>
     </div>
@@ -70,19 +70,19 @@
       <Transition name="fade">
         <div
           v-if="viewerItem"
-          class="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-bg-overlay)] backdrop-blur-sm p-6"
+          class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-6"
           @click.self="viewerItem = null"
         >
-          <div class="relative max-w-5xl w-full bg-[var(--color-bg-elevated)] rounded-2xl overflow-hidden shadow-2xl border border-[var(--color-border)]">
+          <div class="relative max-w-5xl w-full bg-card rounded-2xl overflow-hidden shadow-2xl border border-border">
             <!-- Header -->
-            <div class="flex items-center justify-between px-6 py-4 border-b border-[var(--color-border)]">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-border">
               <div>
-                <p class="font-semibold text-[var(--color-text)]">{{ viewerItem.title }}</p>
-                <p class="text-[11px] text-[var(--color-text-muted)]">{{ viewerItem.type }}</p>
+                <p class="font-semibold text-foreground">{{ viewerItem.title }}</p>
+                <p class="text-[11px] text-muted-foreground">{{ viewerItem.type }}</p>
               </div>
               <button
                 type="button"
-                class="h-8 w-8 flex items-center justify-center rounded-lg border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:text-[var(--color-text)] transition-colors hover:bg-[var(--color-surface-hover)]"
+                class="h-8 w-8 flex items-center justify-center rounded-lg border border-border text-muted-foreground hover:text-foreground transition-colors hover:bg-accent"
                 @click="viewerItem = null"
               >
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -92,7 +92,7 @@
             </div>
 
             <!-- Image or placeholder -->
-            <div class="flex items-center justify-center min-h-[400px] bg-[var(--color-surface)] p-8">
+            <div class="flex items-center justify-center min-h-[400px] bg-card p-8">
               <img
                 v-if="viewerItem.imageUrl"
                 :src="viewerItem.imageUrl"
@@ -100,8 +100,8 @@
                 class="max-w-full max-h-[60vh] object-contain"
               />
               <div v-else class="text-center space-y-2">
-                <p class="text-2xl text-[var(--color-text-muted)] font-bold">Image not added yet</p>
-                <p class="text-sm text-[var(--color-text-tertiary)]">{{ viewerItem.description }}</p>
+                <p class="text-2xl text-muted-foreground font-bold">Image not added yet</p>
+                <p class="text-sm text-muted-foreground">{{ viewerItem.description }}</p>
               </div>
             </div>
           </div>

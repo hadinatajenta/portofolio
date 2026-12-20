@@ -6,7 +6,7 @@
 
 <script setup>
 import { onMounted } from 'vue'
-import { useTheme } from './composables/useTheme'
+import { useTheme } from '@/composables/useTheme'
 
 const { init } = useTheme()
 

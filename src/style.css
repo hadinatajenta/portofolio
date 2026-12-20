@@ -1,114 +1,128 @@
-@import "tailwindcss";
+/* Tailwind entry and the only home of design tokens.
+   Tokens are shadcn-vue's neutral (black and white) palette.
+   Rules for using them: _shared/design-system.md */
 
-@theme {
-  --font-dot: "DotGothic16", monospace;
-}
+@import "tailwindcss" source(".");
+@import "tw-animate-css";
+@import "shadcn-vue/tailwind.css";
+@import "@fontsource-variable/plus-jakarta-sans";
 
-/* ═══════════════════════════════════════════
-   THEME CONFIG — Light / Dark color tokens
-   ═══════════════════════════════════════════ */
+@custom-variant dark (&:is(.dark *));
 
+/* ---- light (default) ---- */
 :root {
-  /* Background */
-  --color-bg:            #ffffff;
-  --color-bg-secondary:  #f5f5f5;
-  --color-bg-elevated:   #ffffff;
-  --color-bg-overlay:    rgba(0, 0, 0, 0.5);
-  
-  /* Text */
-  --color-text:          #24252a;
-  --color-text-secondary: rgba(0, 0, 0, 0.6);
-  --color-text-tertiary:  rgba(0, 0, 0, 0.4);
-  --color-text-muted:     rgba(0, 0, 0, 0.3);
-  --color-text-inverted:  #ffffff;
-  
-  /* Border */
-  --color-border:        rgba(0, 0, 0, 0.1);
-  --color-border-hover:  rgba(0, 0, 0, 0.2);
-  --color-border-strong: #000000;
-  
-  /* Button Primary */
-  --color-btn-bg:        #000000;
-  --color-btn-text:      #ffffff;
-  --color-btn-hover:     rgba(0, 0, 0, 0.8);
-  
-  /* Card / Surface */
-  --color-surface:       #ffffff;
-  --color-surface-hover: rgba(0, 0, 0, 0.02);
-  --color-surface-subtle: rgba(0, 0, 0, 0.04);
-  
-  /* Footer - Dark in light mode */
-  --color-footer-bg:     #24252a;
-  --color-footer-text:   #ffffff;
-  
-  /* Misc */
-  --color-backdrop:      rgba(255, 255, 255, 0.95);
-  --color-shadow:        rgba(0, 0, 0, 0.08);
-  
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --radius: 0.625rem;
+
   color-scheme: light;
 }
 
-html.dark {
-  /* Background */
-  --color-bg:            #0f0f11;
-  --color-bg-secondary:  #1a1a1f;
-  --color-bg-elevated:   #1e1e24;
-  --color-bg-overlay:    rgba(0, 0, 0, 0.7);
-
-  /* Text */
-  --color-text:          #e8e8ec;
-  --color-text-secondary: rgba(255, 255, 255, 0.65);
-  --color-text-tertiary:  rgba(255, 255, 255, 0.4);
-  --color-text-muted:     rgba(255, 255, 255, 0.25);
-  --color-text-inverted:  #0f0f11;
-
-  /* Border */
-  --color-border:        rgba(255, 255, 255, 0.1);
-  --color-border-hover:  rgba(255, 255, 255, 0.2);
-  --color-border-strong: #e8e8ec;
-
-  /* Button Primary */
-  --color-btn-bg:        #e8e8ec;
-  --color-btn-text:      #0f0f11;
-  --color-btn-hover:     rgba(232, 232, 236, 0.85);
-
-  /* Card / Surface */
-  --color-surface:       #1a1a1f;
-  --color-surface-hover: rgba(255, 255, 255, 0.03);
-  --color-surface-subtle: rgba(255, 255, 255, 0.06);
-
-  /* Footer - Slightly distinct dark in dark mode */
-  --color-footer-bg:     #161619;
-  --color-footer-text:   #e8e8ec;
-
-  /* Misc */
-  --color-backdrop:      rgba(15, 15, 17, 0.95);
-  --color-shadow:        rgba(0, 0, 0, 0.3);
+/* ---- dark (html.dark, set by useTheme and the inline script in index.html) ---- */
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
 
   color-scheme: dark;
 }
 
-html, body, #app {
-  height: 100%;
-  margin: 0;
-  background: var(--color-bg) !important;
-  background-attachment: fixed; 
-  background-repeat: no-repeat;
-  background-size: cover;
-  color: var(--color-text);
-  /* The transition is handled by View Transitions API, so disable normal transitions for these properties */
-  transition: background-color 0s, color 0s;
+@theme inline {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* the one easing curve: `ease-snappy` */
+  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-h1 {
-  font-family: 'DotGothic16', monospace;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
 }
 
-/* ═══════════════════════════════════════════
-   THEME TOGGLE RIPPLE ANIMATION
-   (View Transitions API)
-   ═══════════════════════════════════════════ */
+@utility scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---- theme switch: circular reveal from the click point (View Transitions API) ---- */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
@@ -121,43 +135,30 @@ h1 {
 
 ::view-transition-new(root) {
   z-index: 9999;
-  animation: ripple-reveal 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: theme-reveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-@keyframes ripple-reveal {
+@keyframes theme-reveal {
   from {
-    clip-path: circle(0px at var(--ripple-x) var(--ripple-y));
+    clip-path: circle(0 at var(--ripple-x) var(--ripple-y));
   }
   to {
     clip-path: circle(var(--ripple-radius) at var(--ripple-x) var(--ripple-y));
   }
 }
 
-/* ═══════════════════════════════════════════
-   RESPONSIVE UTILITIES
-   ═══════════════════════════════════════════ */
-
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
-}
-
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-/* ═══════════════════════════════════════════
-   PREFERS REDUCED MOTION
-   ═══════════════════════════════════════════ */
-
+/* ---- reduced motion: switch every animation and transition off ---- */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   ::before,
   ::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 
   ::view-transition-group(root),

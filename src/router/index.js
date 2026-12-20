@@ -1,9 +1,9 @@
-import LandingPage from '../views/LandingPage.vue'
-import Experience from '../views/Experience.vue'
-import Projects from '../views/Projects.vue'
-import Contact from '../views/Contact.vue'
-import ProjectDetail from '../views/ProjectDetail.vue'
-import NotFound from '../views/NotFound.vue'
+import LandingPage from '@/views/LandingPage.vue'
+import Experience from '@/views/Experience.vue'
+import Projects from '@/views/Projects.vue'
+import Contact from '@/views/Contact.vue'
+import ProjectDetail from '@/views/ProjectDetail.vue'
+import NotFound from '@/views/NotFound.vue'
 
 export const routes = [
   { path: '/', component: LandingPage, name: 'home' },

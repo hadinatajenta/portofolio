@@ -1,5 +1,5 @@
 import { computed, ref } from 'vue'
-import { localDb } from '../data/localDb'
+import { localDb } from '@/data/localDb'
 
 const fallbackFooter = localDb?.footer || {}
 
