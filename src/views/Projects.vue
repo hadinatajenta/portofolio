@@ -1,144 +1,10 @@
-<template>
-  <DefaultLayout>
-    <div class="space-y-10">
-
-      <!-- Page Header -->
-      <section class="space-y-4 sm:space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-          <div class="space-y-1">
-            <p class="text-xs font-bold uppercase tracking-widest text-muted-foreground">Hadinata Jenta · Engineering Portfolio</p>
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-foreground">
-              Systems I've built, decisions I've made.
-            </h1>
-          </div>
-          <div class="flex items-center gap-4 sm:gap-6 text-center">
-            <div v-for="stat in stats" :key="stat.label">
-              <p class="text-xl sm:text-2xl font-bold text-foreground">{{ stat.value }}</p>
-              <p class="text-[10px] sm:text-xs font-semibold uppercase tracking-wide text-muted-foreground mt-0.5">{{ stat.label }}</p>
-            </div>
-          </div>
-        </div>
-        <p class="text-sm sm:text-base text-muted-foreground max-w-2xl leading-relaxed">
-          Each project reflects a real engineering problem — with context on what was built, why, and the trade-offs made along the way.
-        </p>
-      </section>
-
-      <!-- Control Bar -->
-      <ProjectControlBar
-        v-model:search="search"
-        v-model:filterType="filterType"
-        v-model:filterStatus="filterStatus"
-        v-model:sortBy="sortBy"
-        v-model:viewMode="viewMode"
-        :types="allTypes"
-        :statuses="allStatuses"
-        :count="processedProjects.length"
-      />
-
-      <!-- Loading state -->
-      <div v-if="isLoading && projects.length === 0" class="flex flex-col items-center justify-center py-20 gap-3 text-center">
-        <p class="text-2xl font-bold text-muted-foreground">Loading projects...</p>
-      </div>
-
-      <!-- Empty state -->
-      <div v-else-if="processedProjects.length === 0" class="flex flex-col items-center justify-center py-20 gap-3 text-center">
-        <p class="text-2xl font-bold text-muted-foreground">No projects match</p>
-        <p class="text-sm text-muted-foreground">Try adjusting your filters or search term.</p>
-        <button type="button" class="mt-2 text-sm font-semibold text-foreground underline underline-offset-4" @click="resetFilters">
-          Clear all filters
-        </button>
-      </div>
-
-      <!-- Grid View -->
-      <div v-else-if="viewMode === 'grid'" class="grid gap-4 sm:gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-        <ProjectCard v-for="project in processedProjects" :key="project.id" :project="project" />
-      </div>
-
-      <!-- Table View -->
-      <div v-else class="overflow-x-auto rounded-xl border border-border">
-        <table class="w-full text-sm">
-          <thead>
-            <tr class="border-b border-border text-left">
-              <th class="px-5 py-3.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground w-[35%]">Project</th>
-              <th class="px-5 py-3.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground hidden md:table-cell">Stack</th>
-              <th class="px-5 py-3.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground hidden lg:table-cell">Artifacts</th>
-              <th class="px-5 py-3.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Status</th>
-              <th class="px-5 py-3.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground text-right">Year</th>
-              <th class="w-10"></th>
-            </tr>
-          </thead>
-          <tbody>
-            <ProjectTableRow v-for="project in processedProjects" :key="project.id" :project="project" />
-          </tbody>
-        </table>
-      </div>
-
-    </div>
-  </DefaultLayout>
-</template>
-
 <script setup>
-import { ref, computed } from 'vue'
-import { usePageMeta } from '@/composables/usePageMeta'
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
-import ProjectCard from '@/components/projects/ProjectCard.vue'
-import ProjectControlBar from '@/components/projects/ProjectControlBar.vue'
-import ProjectTableRow from '@/components/projects/ProjectTableRow.vue'
+import ProjectRow from '@/components/projects/ProjectRow.vue'
 import { useProjectsData } from '@/composables/useProjectsData'
+import { usePageMeta } from '@/composables/usePageMeta'
 
-const { projects, projectStats, isLoading } = useProjectsData()
-
-// Control bar state
-const search = ref('')
-const filterType = ref('All')
-const filterStatus = ref('All')
-const sortBy = ref('year')
-const viewMode = ref('grid')
-
-// Unique values for filters
-const allTypes = computed(() => ['All', ...new Set(projects.value.map((p) => p.type)).values()].sort((a, b) => a === 'All' ? -1 : a.localeCompare(b)))
-const allStatuses = computed(() => ['All', ...new Set(projects.value.map((p) => p.status)).values()].sort((a, b) => a === 'All' ? -1 : a.localeCompare(b)))
-
-// Stats for the header
-const stats = computed(() => [
-  { label: 'Projects', value: projectStats.value.total },
-  { label: 'Open Source', value: projectStats.value.live },
-  { label: 'Confidential', value: projectStats.value.confidential }
-])
-
-// Filtered + sorted list
-const processedProjects = computed(() => {
-  let result = projects.value
-
-  if (search.value.trim()) {
-    const q = search.value.toLowerCase()
-    result = result.filter(
-      (p) =>
-        p.title.toLowerCase().includes(q) ||
-        p.shortDescription.toLowerCase().includes(q) ||
-        p.stack.some((t) => t.toLowerCase().includes(q))
-    )
-  }
-
-  if (filterType.value !== 'All') {
-    result = result.filter((p) => p.type === filterType.value)
-  }
-
-  if (filterStatus.value !== 'All') {
-    result = result.filter((p) => p.status === filterStatus.value)
-  }
-
-  if (sortBy.value === 'year') return [...result].sort((a, b) => b.year - a.year)
-  if (sortBy.value === 'name') return [...result].sort((a, b) => a.title.localeCompare(b.title))
-  return result
-})
-
-const resetFilters = () => {
-  search.value = ''
-  filterType.value = 'All'
-  filterStatus.value = 'All'
-  sortBy.value = 'year'
-}
+const { projects } = useProjectsData()
 
 usePageMeta({
   title: 'Projects — Hadinata Jenta',
@@ -147,3 +13,23 @@ usePageMeta({
   path: '/projects',
 })
 </script>
+
+<template>
+  <DefaultLayout>
+    <div class="mx-auto max-w-5xl space-y-12 py-4 sm:py-8">
+      <header class="space-y-5">
+        <h1 class="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">Projects</h1>
+        <p class="max-w-[62ch] text-lg leading-relaxed text-muted-foreground">
+          Systems I have built at work and on my own, newest first. Each case study covers what was built, my part in it,
+          and the trade-offs.
+        </p>
+      </header>
+
+      <ol class="divide-y border-y">
+        <li v-for="project in projects" :key="project.id">
+          <ProjectRow :project="project" />
+        </li>
+      </ol>
+    </div>
+  </DefaultLayout>
+</template>

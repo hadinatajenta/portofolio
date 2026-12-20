@@ -13,7 +13,8 @@ export const createApp = ViteSSG(App, {
     if (to.hash) {
       return { el: to.hash, behavior: 'smooth' }
     }
-    return { top: 0, left: 0 }
+    // A new page starts at the top at once; the site-wide smooth scroll is for in-page anchors.
+    return { top: 0, left: 0, behavior: 'instant' }
   },
 })
 

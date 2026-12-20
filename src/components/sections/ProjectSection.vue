@@ -1,59 +1,33 @@
-<template>
-    <section id="projects" class="py-16 sm:py-20">
-        <div class="flex flex-col gap-10">
-            <!-- Section Header -->
-            <div class="space-y-3">
-                <p class="text-xs font-bold uppercase tracking-widest text-muted-foreground">Selected Work</p>
-                <h2 class="text-4xl sm:text-5xl font-bold text-foreground leading-tight">
-                    Featured Projects
-                </h2>
-                <p class="text-muted-foreground text-base max-w-xl">
-                    Focused on pragmatic architecture, explicit trade-offs, and observable systems — key services and systems I've built.
-                </p>
-            </div>
-
-            <!-- Projects Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <router-link v-for="project in featuredProjects" :key="project.id"
-                    :to="{ name: 'project-detail', params: { id: project.id } }"
-                    class="group flex flex-col gap-4 rounded-2xl border-2 border-border bg-card p-6 transition-all duration-300 hover:border-foreground/20 hover:shadow-lg active:scale-[0.98]"
-                >
-                    <div class="flex items-start justify-between gap-3">
-                        <h3 class="text-lg font-bold text-foreground group-hover:text-muted-foreground leading-tight">
-                            {{ project.name }}
-                        </h3>
-                        <svg class="w-4 h-4 text-muted-foreground flex-shrink-0 mt-1 transition-all duration-300 group-hover:text-foreground group-hover:-translate-y-0.5 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7V17" />
-                        </svg>
-                    </div>
-                    <p class="text-muted-foreground text-sm leading-relaxed flex-grow">
-                        {{ project.description }}
-                    </p>
-                    <div class="flex flex-wrap gap-1.5 pt-2 border-t border-border">
-                        <span v-for="tag in project.tags" :key="tag"
-                            class="text-[11px] font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full border border-border bg-card text-muted-foreground">
-                            {{ tag }}
-                        </span>
-                    </div>
-                </router-link>
-            </div>
-
-            <!-- View All -->
-            <div>
-                <router-link to="/projects"
-                    class="inline-flex items-center gap-2 text-sm font-semibold text-foreground border-b-2 border-foreground pb-0.5 hover:gap-3 transition-all duration-200">
-                    View all projects
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                    </svg>
-                </router-link>
-            </div>
-        </div>
-    </section>
-</template>
-
 <script setup>
+import { RouterLink } from 'vue-router'
+import { ArrowRight } from '@lucide/vue'
+import { Button } from '@/components/ui/button'
+import ProjectRow from '@/components/projects/ProjectRow.vue'
 import { useProjectsData } from '@/composables/useProjectsData'
 
 const { featuredProjects } = useProjectsData()
 </script>
+
+<template>
+  <section id="projects" aria-labelledby="projects-title" class="space-y-8 py-12 sm:py-16">
+    <div class="space-y-3">
+      <h2 id="projects-title" class="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">Selected projects</h2>
+      <p class="max-w-[62ch] text-base leading-relaxed text-muted-foreground">
+        Services and systems I have built, with the architecture and trade-offs behind each one.
+      </p>
+    </div>
+
+    <ol class="divide-y border-y">
+      <li v-for="project in featuredProjects" :key="project.id">
+        <ProjectRow :project="project" heading-tag="h3" />
+      </li>
+    </ol>
+
+    <Button as-child variant="outline" size="lg" class="h-11 px-5">
+      <RouterLink to="/projects">
+        All projects
+        <ArrowRight aria-hidden="true" />
+      </RouterLink>
+    </Button>
+  </section>
+</template>

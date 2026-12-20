@@ -48,6 +48,13 @@ Use `src/components/ui/` first. `Button` variants: `default` for the one main ac
 - Desktop theme switch: the floating `ThemeToggle`, bottom right.
 - Hero: the name as `h1`, subtitle, one paragraph, Download CV + View experience, three CV-backed numbers, and a plain portrait: no overlay, no badge, no location.
 
+## Projects (owner's decisions, 2026-12-20)
+
+- Lists, not cards: the Projects page and the home "Selected projects" both use `ProjectRow`: year and type on the left, title, one-line summary, stack as plain text joined with ` · `, then "Read case study" and any public link. The whole row is the link.
+- No stack pills, no status pills, no filter bar or grid/table switch: eight projects read better as one list.
+- A case study is one page, no tabs: header, the architecture diagram (click to enlarge), then label-left rows like the Experience page.
+- Placeholder artifacts (descriptions with "placeholder" or "replace with") and docs without a URL are never shown.
+
 ## Motion
 
 - Animate `transform` and `opacity` only, with `duration-100`/`150`/`200` and `ease-snappy`.
