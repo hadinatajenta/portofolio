@@ -21,7 +21,7 @@ usePageMeta({
       <header class="space-y-5">
         <h1 class="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">Experience</h1>
         <p v-if="summary" class="max-w-[62ch] text-lg leading-relaxed text-muted-foreground">{{ summary }}</p>
-        <Button as-child variant="outline" size="lg" class="h-10 px-4">
+        <Button as-child size="lg" class="h-11 px-5">
           <a href="/Hadinata_Jenta_Latest.pdf" download="Hadinata-Jenta-CV.pdf" type="application/pdf">
             Download CV
             <Download aria-hidden="true" />
