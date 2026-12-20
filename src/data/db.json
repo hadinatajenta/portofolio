@@ -550,160 +550,55 @@
   ],
   "experiences": [
     {
-      "period": "Dec 2023 - Present",
+      "period": "Dec 2023 – Present",
       "dateStart": "2023-12",
       "dateEnd": null,
       "title": "Backend Developer",
       "company": "Bank Rakyat Indonesia (BRI)",
-      "description": "Develop and maintain distributed microservices for the Merchant Management System (MMS) in an enterprise financial environment at Bank Rakyat Indonesia. Focus on secure system integrations, asynchronous event-driven pipelines, and reliable data processing supporting merchant lifecycle operations across internal and external banking networks.",
+      "location": "Jakarta, Indonesia",
       "highlights": [
-        "Designed and implemented microservices handling merchant onboarding, outlet creation (single & bulk), EDC registration, QRIS parent setup, and QRIS request flows",
-        "Integrated services with core banking and external systems including Way4, Fraud Monitoring, Soundbox management, and PTEN (IN/OUT) using secure and standardized APIs",
-        "Engineered asynchronous processing pipelines using RabbitMQ to decouple services and improve system responsiveness under high load",
-        "Optimized data access and performance using Redis caching strategies, reducing latency in frequently accessed workflows",
-        "Managed structured data flows across MySQL, Redis, and object storage (MinIO) to ensure consistency and reliability",
-        "Collaborated across multiple squads to align API contracts, ensure system interoperability, and resolve cross-service issues",
-        "Maintained code quality and security compliance using SonarQube, SAST practices, and structured QA cycles before deployment",
-        "Deployed and monitored services in containerized environments using Red Hat OpenShift with CI/CD pipelines (Bamboo, Bitbucket, Nexus)",
-        "Participated in system design discussions, troubleshooting production issues, and improving overall service reliability",
-        "Contributed to standardizing backend practices across teams including API structure, error handling, and logging"
-      ],
-      "tags": [
-        "Go (Gin, Echo)",
-        "Laravel",
-        "Node.js (Express)",
-        "Microservices",
-        "RabbitMQ",
-        "Redis",
-        "MySQL",
-        "MinIO",
-        "OpenShift",
-        "CI/CD",
-        "SAST",
-        "System Integration"
+        "Delivered 120+ Jira stories and tasks and 1,000+ commits across 25+ repositories (2024 to 2026) for the bank's merchant management platform, in Go (Gin, Echo), PHP (Laravel, Lumen, CodeIgniter 3), and Node.js (Express), with Vue.js 3 on selected modules.",
+        "Built merchant onboarding and lifecycle features with maker-checker approval: parent merchant and outlet onboarding (single and bulk Excel upload), EDC terminal registration, exhibition merchants, and merchant suspension and reactivation.",
+        "Built static QRIS merchant onboarding through the QRIS processor's API, with asynchronous status updates, correction and resubmission of rejected merchants, and write-back of normalized merchant data in a single database transaction.",
+        "Built corrective maintenance for settlement and non-settlement cases: merchant data and MDR (merchant discount rate) changes, including bulk changes under time-bound programs, SLA-based ticket auto-close, and settlement time updates published in batches through RabbitMQ to a background worker.",
+        "Sent approved merchant changes to the payment switch immediately as SFTP interface files instead of waiting for the daily batch, with failed transfers retried; published merchant change events to Kafka for downstream systems; built a report showing whether each merchant reached the card and switching hosts.",
+        "Strengthened security and audit: merchant blacklist screening, a login audit trail, automatic deactivation of accounts inactive for 365 days, user-change history with masked passwords, HTML injection guards, and the backend of a fraud monitoring dashboard.",
+        "Made bulk processing more resilient: a failed item no longer stops a bulk outlet submission, empty processor responses are retried, and each submission is capped at 30 terminals to keep onboarding stable.",
+        "Investigated production errors during the platform's move to a new data center: mapped every outbound dependency in the code into a firewall checklist for infrastructure, separated network issues from existing defects, and traced a latent bug to its root cause.",
+        "Assessed 8 legacy PHP services for modernization, recommending an upgrade or a Go rewrite for each, the order of work, and the end-of-life and security risks to fix first.",
+        "Deployed services on Red Hat OpenShift through Bitbucket, Bamboo, and Nexus with SonarQube, SAST, and SIT/UAT cycles, and supported four other squads with fixes and new endpoints."
       ]
     },
     {
       "period": "Aug 2023 – Dec 2023",
       "dateStart": "2023-08",
       "dateEnd": "2023-12",
-      "title": "Lecturer Assistant – Project TI",
-      "company": "Sumatera Institute of Technology (ITERA)",
-      "description": "Mentored multiple student teams through real-world IT projects from planning and system design to development, testing, and deployment.",
+      "title": "Assistant Lecturer (IT Project and Web Programming)",
+      "company": "Institut Teknologi Sumatera (ITERA)",
+      "location": "Lampung, Indonesia",
       "highlights": [
-        "Guided teams in choosing suitable SDLC models (Agile, RAD, Modified Waterfall) based on project scope and client requirements",
-        "Supported planning using Gantt charts, Trello, and Jira; oversaw architecture, database modeling, UML, and requirements documentation",
-        "Monitored development progress, resolved technical blockers, and supervised integration and testing",
-        "Ensured each team delivered complete documentation and a functional system"
-      ],
-      "tags": [
-        "Agile",
-        "RAD",
-        "Waterfall",
-        "UML",
-        "Jira",
-        "Trello",
-        "SDLC",
-        "Mentorship"
-      ]
-    },
-    {
-      "period": "Aug 2023 – Dec 2023",
-      "dateStart": "2023-08",
-      "dateEnd": "2023-12",
-      "title": "Lecturer Assistant – Web Programming",
-      "company": "Sumatera Institute of Technology (ITERA)",
-      "description": "Taught core web fundamentals and guided students in building full-stack web applications from scratch.",
-      "highlights": [
-        "Taught internet basics, web architecture, static vs dynamic sites, and client-server interactions",
-        "Guided students in building full-stack pages using HTML, CSS, JavaScript, PHP, and MySQL",
-        "Provided hands-on support through lab sessions and code reviews",
-        "Supervised final projects — personal websites evaluated for technical accuracy and design quality"
-      ],
-      "tags": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "PHP",
-        "MySQL",
-        "Mentorship"
-      ]
-    },
-    {
-      "period": "May 2023",
-      "dateStart": "2023-05",
-      "dateEnd": "2023-05",
-      "title": "Full Stack GIS Web Developer",
-      "company": "Sumatera Institute of Technology (ITERA)",
-      "description": "Developed a web-based GIS application for mapping healthcare facilities in Palembang as part of the Geographic Information System Development course.",
-      "highlights": [
-        "Implemented interactive mapping using Leaflet.js with custom markers and area boundary definitions",
-        "Built features to display detailed facility info: name, address, emergency contact, and images",
-        "Delivered an interactive platform supporting accurate visualization of local healthcare infrastructure"
-      ],
-      "tags": [
-        "Laravel",
-        "Leaflet.js",
-        "jQuery",
-        "Bootstrap",
-        "MySQL"
+        "Mentored 15 student teams through client-based IT projects, from planning and system design to development, testing, and deployment.",
+        "Guided each team in choosing an SDLC model (Agile, RAD, or Modified Waterfall) based on project scale, constraints, and client requirements.",
+        "Ran sprint planning and retrospectives, and tracked progress with Jira, Trello, and Gantt charts.",
+        "Oversaw architecture design, database modeling, UML, and requirements documentation; resolved technical blockers and supervised integration and testing until each team delivered a working system to its client.",
+        "Taught web fundamentals (web architecture, client-server interaction, request-response flow) and full-stack development with HTML, CSS, JavaScript, PHP, and MySQL.",
+        "Led lab sessions and code reviews, and evaluated final website projects for technical accuracy, design quality, and implementation."
       ]
     },
     {
       "period": "Dec 2022 – Jul 2023",
       "dateStart": "2022-12",
       "dateEnd": "2023-07",
-      "title": "Full Stack Developer (Contract)",
+      "title": "Full Stack Web Developer (Contract)",
       "company": "PT Andalas Media Group",
-      "description": "Built a fully custom online news portal (andalasnet.com) from scratch using Laravel 9, Bootstrap, and CKEditor to meet client requirements that off-the-shelf CMS platforms could not fulfill.",
+      "location": null,
       "highlights": [
-        "Developed a complete CMS with article management, categories, multi-level author roles, advertisement placement, banner schedules, and pricing configs",
-        "Designed entire system architecture including database schema, admin/author dashboards, and front-page layout templates",
-        "Implemented SEO-friendly structures and analytics pages for tracking article volume and publishing activity",
-        "Deployed on shared hosting (HPanel/Niagahoster); maintained production stability with 500+ published articles",
-        "Managed the project end-to-end: requirement gathering, UI design, backend, QA, deployment, and continuous maintenance"
-      ],
-      "tags": [
-        "Laravel 9",
-        "MySQL",
-        "Bootstrap",
-        "CKEditor",
-        "SEO",
-        "CMS"
-      ]
-    },
-    {
-      "period": "Feb 2023",
-      "dateStart": "2023-02",
-      "dateEnd": "2023-02",
-      "title": "Full Stack Developer",
-      "company": "SMPN 28 Bandar Lampung",
-      "description": "Built an inventory lending system to digitize and streamline manual school processes.",
-      "highlights": [
-        "Reduced manual processing by approximately 70%",
-        "Improved tracking accuracy and operational efficiency for school staff"
-      ],
-      "tags": [
-        "Laravel",
-        "MySQL"
-      ]
-    },
-    {
-      "period": "Nov 2023",
-      "dateStart": "2023-11",
-      "dateEnd": "2023-11",
-      "title": "Full Stack Developer (Freelance)",
-      "company": "NGO Basmi",
-      "description": "Built a Laravel-based web platform with advertising, staff management, and scheduling features using a Modified Waterfall approach.",
-      "highlights": [
-        "Built features for staff management, scheduling, and advertising",
-        "Delivered using Modified Waterfall methodology with structured requirements and phased deployment",
-        "Ensured usability and maintainability for non-technical users"
-      ],
-      "tags": [
-        "Laravel",
-        "MySQL",
-        "Bootstrap"
+        "Built a custom online news portal (andalasnet.com) from scratch with Laravel 9, Bootstrap, and CKEditor, after off-the-shelf CMS platforms could not meet the client's requirements.",
+        "Developed a complete CMS: article management, categories, multi-level author roles, advertisement placement, banner scheduling, pricing configuration, and printable invoices.",
+        "Designed the system architecture, including the database schema, user workflows, admin and author dashboards, and front-page layout templates.",
+        "Implemented SEO-friendly page structures and analytics pages that track article volume, publishing activity, and content performance.",
+        "Deployed the application on shared hosting (Niagahoster) and kept production stable while handling ongoing feature changes and client revisions.",
+        "Owned the project end to end, from requirements gathering and UI design to backend logic, QA, deployment, and maintenance; the site passed 500 published articles without major incidents."
       ]
     }
   ],
@@ -867,6 +762,31 @@
         "name": "Twitter",
         "url": "https://twitter.com/hadinatajenta",
         "svg": "<svg class=\"h-6 w-6\" fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7\"/></svg>"
+      }
+    ]
+  },
+  "resume": {
+    "summary": "Backend Engineer with 4 years of software development experience, including 3 years at Bank Rakyat Indonesia (BRI) building payment and merchant management systems.",
+    "skills": [
+      {
+        "label": "Languages",
+        "value": "Go (Golang), PHP, JavaScript, SQL, Python"
+      },
+      {
+        "label": "Frameworks",
+        "value": "Gin, Echo, Laravel, Lumen, CodeIgniter, Node.js, Express.js, Vue.js, React"
+      },
+      {
+        "label": "Data and messaging",
+        "value": "MySQL, PostgreSQL, Redis, RabbitMQ, Kafka, MQTT, MinIO"
+      },
+      {
+        "label": "DevOps and tools",
+        "value": "Docker, Kubernetes, Red Hat OpenShift, CI/CD, Git, Bitbucket, Bamboo, Nexus, GitHub Actions, Jira, Confluence"
+      },
+      {
+        "label": "Practices",
+        "value": "REST API Design, Microservices, Caching, Asynchronous Processing, Unit Testing (Testify, PHPUnit, Jest), TDD, SonarQube, SAST, Agile (Scrum)"
       }
     ]
   }

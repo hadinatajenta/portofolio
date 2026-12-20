@@ -35,12 +35,10 @@
             <p class="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
               Current Status
             </p>
-            <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-muted border text-xs text-muted-foreground">
-              <span class="relative flex h-2 w-2">
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-foreground"></span>
-              </span>
-              <span class="font-medium">{{ ctaBadge || 'Available for selective opportunities' }}</span>
-            </div>
+            <p class="flex items-center gap-2.5 text-sm font-medium text-muted-foreground">
+              <span class="size-2 shrink-0 rounded-full bg-foreground" aria-hidden="true"></span>
+              {{ ctaBadge || 'Available for selective opportunities' }}
+            </p>
           </div>
 
           <!-- Quick Stats Highlights -->
@@ -52,7 +50,7 @@
               <div
                 v-for="(item, idx) in highlights"
                 :key="idx"
-                class="px-3 py-2.5 rounded-lg bg-muted/50 border space-y-0.5"
+                class="space-y-0.5 rounded-lg bg-muted/50 px-3 py-2.5"
               >
                 <div class="text-base font-bold text-foreground tracking-tight">
                   {{ item.value }}

@@ -1,75 +1,11 @@
-<template>
-  <DefaultLayout>
-    <section class="space-y-12">
-      <div class="space-y-4 sm:space-y-6">
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-foreground">
-          Hadinata Jenta — Work History
-        </h1>
-        <p class="max-w-2xl text-base sm:text-lg text-muted-foreground">
-          Full-time roles, freelance partnerships, and short-term contracts — from backend engineering at
-          Bank Rakyat Indonesia (BRI) to teaching at Sumatera Institute of Technology (ITERA).
-        </p>
-      </div>
-
-      <div class="space-y-6 sm:space-y-8">
-        <article v-for="(item, index) in experiences" :key="index"
-          class="group relative rounded-2xl border-2 border-border bg-card p-6 sm:p-8 transition-all duration-300 hover:border-foreground/20 hover:shadow-lg space-y-5">
-          
-          <!-- Role Header -->
-          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
-            <div>
-              <h2 class="text-xl sm:text-2xl font-bold text-foreground">
-                {{ item.title }}
-              </h2>
-              <p class="text-sm sm:text-base font-medium text-muted-foreground mt-0.5">
-                {{ item.company }}
-              </p>
-            </div>
-            <div class="flex-shrink-0">
-              <time
-                :datetime="item.dateEnd ? item.dateStart + '/' + item.dateEnd : item.dateStart"
-                class="text-xs sm:text-sm font-bold text-muted-foreground uppercase tracking-wider"
-              >
-                {{ item.period }}
-              </time>
-            </div>
-          </div>
-
-          <!-- Tech Stack Badges (Instant Recruiter Scannability) -->
-          <div v-if="item.tags" class="flex flex-wrap items-center gap-1.5 pt-0.5 pb-1 border-b border-border">
-            <span v-for="tag in item.tags" :key="tag"
-              class="inline-flex items-center text-[11px] sm:text-xs font-semibold uppercase tracking-wide px-2.5 py-1 rounded-md border border-border bg-card text-muted-foreground transition-colors group-hover:border-foreground">
-              {{ tag }}
-            </span>
-          </div>
-
-          <!-- Description -->
-          <p class="text-sm sm:text-base leading-relaxed text-muted-foreground">
-            {{ item.description }}
-          </p>
-
-          <!-- Key Highlights -->
-          <div v-if="item.highlights" class="space-y-2.5 pt-1">
-            <p class="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Key Responsibilities &amp; Impact</p>
-            <ul class="ml-1 space-y-2 text-sm text-muted-foreground">
-              <li v-for="(highlight, idx) in item.highlights" :key="idx" class="flex gap-3">
-                <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-muted-foreground flex-shrink-0"></span>
-                <span class="leading-relaxed">{{ highlight }}</span>
-              </li>
-            </ul>
-          </div>
-        </article>
-      </div>
-    </section>
-  </DefaultLayout>
-</template>
-
 <script setup>
-import { usePageMeta } from '@/composables/usePageMeta'
+import { Download } from '@lucide/vue'
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
+import { Button } from '@/components/ui/button'
 import { useExperienceData } from '@/composables/useExperienceData'
+import { usePageMeta } from '@/composables/usePageMeta'
 
-const { experiences } = useExperienceData()
+const { experiences, summary, skills } = useExperienceData()
 
 usePageMeta({
   title: 'Experience — Hadinata Jenta',
@@ -79,28 +15,61 @@ usePageMeta({
 })
 </script>
 
-<style scoped>
-.tag-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.4rem 0.9rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  border-width: 2px;
-  transition: border 0.2s ease, background 0.2s ease, color 0.2s ease;
-}
+<template>
+  <DefaultLayout>
+    <div class="mx-auto max-w-5xl space-y-16 py-4 sm:py-8">
+      <header class="space-y-5">
+        <h1 class="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">Experience</h1>
+        <p v-if="summary" class="max-w-[62ch] text-lg leading-relaxed text-muted-foreground">{{ summary }}</p>
+        <Button as-child variant="outline" size="lg" class="h-10 px-4">
+          <a href="/Hadinata_Jenta_Latest.pdf" download="Hadinata-Jenta-CV.pdf" type="application/pdf">
+            Download CV
+            <Download aria-hidden="true" />
+          </a>
+        </Button>
+      </header>
 
-.tag-pill:hover {
-}
+      <section aria-labelledby="work-title" class="space-y-6">
+        <h2 id="work-title" class="text-2xl font-bold tracking-tight text-foreground">Work experience</h2>
 
-@media (max-width: 640px) {
-  .tag-pill {
-    padding: 0.35rem 0.8rem;
-    font-size: 0.65rem;
-  }
-}
-</style>
+        <ol class="divide-y border-y">
+          <li
+            v-for="job in experiences"
+            :key="`${job.company}-${job.dateStart}`"
+            class="grid gap-3 py-8 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-10"
+          >
+            <p class="text-sm font-medium text-muted-foreground tabular-nums md:pt-1">{{ job.period }}</p>
+
+            <div class="space-y-4">
+              <div class="space-y-1">
+                <h3 class="text-lg font-semibold text-foreground">{{ job.title }}</h3>
+                <p class="text-sm text-muted-foreground">
+                  {{ job.company }}<template v-if="job.location"> · {{ job.location }}</template>
+                </p>
+              </div>
+
+              <ul class="max-w-[72ch] list-disc space-y-2.5 pl-5 text-[15px] leading-relaxed text-muted-foreground marker:text-muted-foreground/60">
+                <li v-for="point in job.highlights" :key="point">{{ point }}</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section v-if="skills.length" aria-labelledby="skills-title" class="space-y-6">
+        <h2 id="skills-title" class="text-2xl font-bold tracking-tight text-foreground">Technical skills</h2>
+
+        <dl class="divide-y border-y">
+          <div
+            v-for="row in skills"
+            :key="row.label"
+            class="grid gap-1 py-4 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-10"
+          >
+            <dt class="text-sm font-medium text-foreground">{{ row.label }}</dt>
+            <dd class="text-sm leading-relaxed text-muted-foreground">{{ row.value }}</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+  </DefaultLayout>
+</template>

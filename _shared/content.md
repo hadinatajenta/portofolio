@@ -7,7 +7,8 @@ The source of truth for facts about Hadinata is the owner's latest CV. The copy 
 | Fact | Home |
 |---|---|
 | Name, headline, summary, hero numbers, portrait alt text | `src/data/db.json` → `hero.content` |
-| Work history | `src/data/db.json` → `experiences` |
+| Work history (only roles on the CV, bullets copied from it) | `src/data/db.json` → `experiences` |
+| CV summary line and technical skills (Experience page) | `src/data/db.json` → `resume` |
 | Projects and their detail pages | `src/data/db.json` → `projects` |
 | Contact channels | `src/data/db.json` → `contactMethods`, `socialLinks` |
 | Footer identity and numbers | `src/data/db.json` → `footer` |
